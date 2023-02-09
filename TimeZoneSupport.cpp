@@ -176,12 +176,12 @@ void timeZoneUpdated(string newZone)
         RDKLOG_WARNING("TZ set to %s", timeZone.c_str());
         string *data = new string(timeZone);
         g_timeout_add(0, [](void* data) -> gboolean {
-                string* newZone = static_cast<string*>(data);
+                string* newTZone = static_cast<string*>(data); //CID:94026 - Parse warning
 
-                RDKLOG_INFO("Setting new timezone: %s", newZone->c_str());
-                setenv("TZ", newZone->c_str(), 1);
+                RDKLOG_INFO("Setting new timezone: %s", newTZone->c_str());
+                setenv("TZ", newTZone->c_str(), 1);
                 tzset();
-                delete newZone;
+                delete newTZone;
                 return G_SOURCE_REMOVE;
             }, data);
     }

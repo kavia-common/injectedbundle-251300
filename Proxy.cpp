@@ -125,7 +125,8 @@ struct QueryCallbacks
     JSValueRef onError;
 };
 
-Proxy::Proxy()
+Proxy::Proxy(): //CID:88471 - Uninitialized pointer field
+	m_client(nullptr)
 {
 }
 
